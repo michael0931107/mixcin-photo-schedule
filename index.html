@@ -36,6 +36,12 @@
   .tabs button.on b{color:var(--accent)}
   .info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
   .teacher{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+  .rules{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:16px 18px 16px 16px;margin-bottom:16px}
+  .rules h2{font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .rules ol{list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:8px}
+  .rules li{counter-increment:r;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;line-height:1.6}
+  .rules li::before{content:counter(r);width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--accent);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .rules b{color:var(--accent);white-space:nowrap}
   .board{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02),0 10px 30px -18px rgba(60,30,10,.25)}
   .head,.row{display:grid;grid-template-columns:110px 1fr;align-items:center}
   .head{background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
@@ -85,6 +91,8 @@
     </div>
   </header>
 
+  <section class="rules" id="rules"><h2 id="rulesTitle"></h2><ol id="rulesList"></ol></section>
+
   <div class="board">
     <div class="head"><div>時間</div><div id="colHead">拍攝團體</div></div>
     <div id="list"><div class="loading">讀取最新時間表中…</div></div>
@@ -124,8 +132,20 @@ function taipeiNow(){
 }
 
 const TABS = {
-  photo: {col:'拍攝團體', fallbackTitle:'團體形象照時間順序表', tag:'拍攝中'},
-  check: {col:'驗收班級', fallbackTitle:'成發驗收時間順序表', tag:'驗收中'}
+  photo: {col:'拍攝團體', fallbackTitle:'團體形象照時間順序表', tag:'拍攝中',
+    rulesTitle:'📸 形象照拍攝規則',
+    rules:[
+      '表定拍攝時間為<b>團體照（含個人）</b>拍攝時間',
+      '若無法於該組時段拍攝，請當天 <b>11:00-22:00</b> 間直接來現場補拍個人照，後續會合成團體形象照',
+      '妝容髮型與服裝造型請<b>依照各組老師</b>為主'
+    ]},
+  check: {col:'驗收班級', fallbackTitle:'成發驗收時間順序表', tag:'驗收中',
+    rulesTitle:'✅ 驗收規則',
+    rules:[
+      '驗收當日主要為確認每組目前舞碼情況',
+      '驗收當日請<b>整組務必一同出席</b>，當天若有事情請假者，請於 <b>12/6 前</b>各群組告知',
+      '驗收當日<b>不需穿著表演服裝</b>'
+    ]}
 };
 let tab = 'photo';
 
@@ -152,6 +172,8 @@ function datasetFor(t){
 function render(){
   const cfg = TABS[tab], d = datasetFor(tab);
   $('colHead').textContent = cfg.col;
+  $('rulesTitle').textContent = cfg.rulesTitle;
+  $('rulesList').innerHTML = cfg.rules.map(x=>`<li><span>${x}</span></li>`).join('');
   if(!d){ $('list').innerHTML = '<div class="loading">讀取最新時間表中…</div>'; return; }
 
   const title = d.title || '';
