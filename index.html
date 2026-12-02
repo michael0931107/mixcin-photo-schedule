@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIXCIN 團體形象照時間表</title>
+<meta property="og:title" content="MIXCIN 團體形象照時間表">
+<meta property="og:description" content="12/12 團體形象照拍攝時段・雙星館小教室">
+<meta name="theme-color" content="#f6f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f1ea;--ink:#1b1712;--muted:#7a6f63;--line:#e6ddd0;--card:#fffdf9;--accent:#be1d2c;--accent-soft:#fbe9ea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 56px}
+
+  header{padding:40px 0 24px}
+  .brand{display:block;width:min(190px,50vw);height:auto}
+  .divider{width:44px;height:4px;background:var(--accent);border-radius:2px;margin-top:20px}
+  h1{font-weight:900;font-size:clamp(28px,6.4vw,44px);line-height:1.15;margin-top:10px;letter-spacing:-.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+  .pill.date{background:var(--accent);color:#fff}
+  .pill.date b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+  .pill.place{background:var(--card);border:1.5px solid var(--ink)}
+
+  .board{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02),0 10px 30px -18px rgba(60,30,10,.25)}
+  .head,.row{display:grid;grid-template-columns:110px 1fr;align-items:center}
+  .head{background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
+  .head div{padding:12px 18px}
+  .row{border-top:1px solid var(--line);min-height:64px}
+  .row:first-of-type{border-top:0}
+  .time{padding:14px 18px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .time span{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:4px}
+  .who{padding:12px 18px 12px 0;min-width:0}
+  .team{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:700;font-size:18px;word-break:break-word}
+  .cls{font-size:14px;color:var(--muted);margin-top:2px;white-space:pre-line}
+  .team + .cls{margin-top:3px}
+  .only-cls .cls{font-size:16px;color:var(--ink);font-weight:500;margin-top:0}
+  .row.special{background:#faf6f0}
+  .row.special .cls{color:var(--ink);font-weight:700;font-size:16px}
+  .row.now{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+  .now-tag{display:inline-block;margin-left:8px;vertical-align:2px;font-family:"Noto Sans TC";font-size:11px;font-weight:900;color:#fff;background:var(--accent);padding:2px 8px;border-radius:999px;animation:pulse 1.6s infinite}
+  .row.past{opacity:.4}
+  @keyframes pulse{50%{opacity:.55}}
+
+  .loading{padding:48px 0;text-align:center;color:var(--muted)}
+  footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fbf71;margin-right:6px;vertical-align:middle}
+
+  @media (max-width:480px){
+    .head,.row{grid-template-columns:88px 1fr}
+    .time{font-size:18px;padding:12px 10px 12px 16px}
+    .time span{font-size:12px}
+    .head div{padding:11px 16px}
+    .team{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="brand" alt="MIXCIN Dance Academy" src="data:image/png;base64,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">
+    <div class="divider"></div>
+    <h1 id="title">團體形象照時間順序表</h1>
+    <div class="meta">
+      <div class="pill date" id="datePill" hidden></div>
+      <div class="pill place">📍 雙星館小教室</div>
+    </div>
+  </header>
+
+  <div class="board">
+    <div class="head"><div>時間</div><div>拍攝團體</div></div>
+    <div id="list"><div class="loading">讀取最新時間表中…</div></div>
+  </div>
+
+  <footer>
+    <div><span class="dot"></span><span id="updated">即時同步</span></div>
+    <div>請提早 10 分鐘到場準備，時間如有異動以本頁為準</div>
+  </footer>
+</div>
+
+<script>
+// 連線失敗時的備用資料；正常情況下會讀 Google 試算表即時內容
+const SAMPLE = {"title": "12/12(週六)團體形象照時間順序表", "rows": [{"time": "1100-1130", "team": "", "cls": "忠孝館週六13:00-14:30"}, {"time": "1130-1200", "team": "", "cls": "忠孝館週六16:00-17:00"}, {"time": "1200-1230", "team": "", "cls": "西門館週六15:00-17:00"}, {"time": "1230-1300", "team": "SPARKLY", "cls": "西門館週六日18:00-19:30"}, {"time": "1300-1330", "team": "", "cls": "西門館週六10:00-11:30"}, {"time": "1330-1400", "team": "VANTA", "cls": "西門館週六20:30-22:00"}, {"time": "1400-1430", "team": "FCG", "cls": "西門館週六日10:30-12:30"}, {"time": "1430-1500", "team": "MINI BOOM", "cls": "忠孝館週日11:00-12:00"}, {"time": "1500-1530", "team": "", "cls": "西門館週六11:30-13:30"}, {"time": "1530-1600", "team": "", "cls": "忠孝館週日17:00-19:00"}, {"time": "1600-1630", "team": "", "cls": "忠孝館週日16:30-18:30"}, {"time": "1630-1700", "team": "", "cls": "忠孝館週五17:00-18:30"}, {"time": "1700-1730", "team": "Rope-Star", "cls": "忠孝館週日19:00-21:00"}, {"time": "1730-1800", "team": "", "cls": "競演團形象照拍攝\n&\n公演與成發各組單人補拍"}]};
+
+let DATA = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function fmtTime(t){
+  const m = String(t).replace(/\s/g,'').match(/^(\d{1,2}):?(\d{2})[-~–](\d{1,2}):?(\d{2})$/);
+  if(!m) return null;
+  return {s:`${m[1].padStart(2,'0')}:${m[2]}`, e:`${m[3].padStart(2,'0')}:${m[4]}`,
+          sm:+m[1]*60+ +m[2], em:+m[3]*60+ +m[4]};
+}
+// 「忠孝館週六13:00-14:30」→「忠孝館・週六 13:00-14:30 班」
+function tidyClass(cls){
+  const m = cls.trim().match(/^(忠孝館|西門館)\s*(週[一二三四五六日]+)\s*(.+)$/);
+  return m ? {text:`${m[1]}・${m[2]} ${m[3]} 班`, isClass:true}
+           : {text:cls.trim().replace(/\s*\n\s*/g,' '), isClass:false};
+}
+function taipeiNow(){
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false})
+    .formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});
+  return {month:+p.month, day:+p.day, min:(+p.hour%24)*60 + +p.minute};
+}
+
+function render(){
+  if(!DATA) return;
+  const title = DATA.title || '';
+  const dm = title.match(/(\d{1,2})\/(\d{1,2})\s*[（(]?([^)）]*)[)）]?/);
+  if(dm){ $('datePill').hidden = false; $('datePill').innerHTML = `📸 <b>${dm[1]}/${dm[2]}</b> ${esc(dm[3])}`; }
+  const clean = title.replace(/^\s*\d{1,2}\/\d{1,2}\s*[（(][^)）]*[)）]\s*/,'').trim();
+  if(clean) $('title').textContent = clean;
+
+  const now = taipeiNow();
+  const isToday = dm && +dm[1]===now.month && +dm[2]===now.day;
+  const rows = DATA.rows.filter(r => fmtTime(r.time) && ((r.cls && r.cls.trim()) || (r.team && r.team.trim())));
+
+  $('list').innerHTML = rows.map(r=>{
+    const t = fmtTime(r.time), c = tidyClass(r.cls || ''), team = (r.team||'').trim();
+    let state = '';
+    if(isToday){ if(now.min>=t.sm && now.min<t.em) state='now'; else if(now.min>=t.em) state='past'; }
+    const special = !team && !c.isClass;
+    const tag = state==='now' ? '<span class="now-tag">拍攝中</span>' : '';
+    const who = team
+      ? `<div class="team">${esc(team)}${tag}</div>${c.text?`<div class="cls">${esc(c.text)}</div>`:''}`
+      : `<div class="cls">${esc(c.text)}${tag}</div>`;
+    return `<div class="row ${state} ${special?'special':''} ${team?'':'only-cls'}">
+      <div class="time">${t.s}<span>至 ${t.e}</span></div>
+      <div class="who">${who}</div></div>`;
+  }).join('');
+
+  const t = new Date(DATA.fetchedAt || Date.now());
+  $('updated').textContent = '即時同步・最後更新 ' + t.toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'});
+}
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbxWG0hh2UgfjyFEQgql9gr-sFL3U96DbTHUMu5lkadIyUOHGK3pFU841jvDRE6RHwrm/exec?format=json';
+async function load(){
+  try{
+    const res = await fetch(API_URL, {cache:'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    DATA = await res.json(); render();
+  }catch(err){
+    if(!DATA){ DATA = Object.assign({fetchedAt:new Date().toISOString()}, SAMPLE); render(); }
+    $('updated').textContent = '暫時無法連線更新，請稍後重新整理';
+  }
+}
+
+load();
+setInterval(load, 60000);     // 每 60 秒自動抓最新內容
+setInterval(render, 30000);   // 更新「拍攝中」標示
+</script>
+</body>
+</html>
