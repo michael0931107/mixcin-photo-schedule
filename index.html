@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MIXCIN 團體形象照時間表</title>
-<meta property="og:title" content="MIXCIN 團體形象照時間表">
-<meta property="og:description" content="12/12 團體形象照拍攝時段・雙星館小教室">
+<title>MIXCIN 成發時間表</title>
+<meta property="og:title" content="MIXCIN 成發時間表">
+<meta property="og:description" content="12/12 團體形象照・12/20 成發驗收 時間表">
 <meta name="theme-color" content="#f6f1ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,10 +13,11 @@
 <style>
   :root{--bg:#f6f1ea;--ink:#1b1712;--muted:#7a6f63;--line:#e6ddd0;--card:#fffdf9;--accent:#be1d2c;--accent-soft:#fbe9ea}
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
   .wrap{max-width:680px;margin:0 auto;padding:0 18px 56px}
 
-  header{padding:40px 0 24px}
+  header{padding:36px 0 22px}
   .brand{display:block;width:min(190px,50vw);height:auto}
   .divider{width:44px;height:4px;background:var(--accent);border-radius:2px;margin-top:20px}
   h1{font-weight:900;font-size:clamp(28px,6.4vw,44px);line-height:1.15;margin-top:10px;letter-spacing:-.01em}
@@ -25,7 +26,16 @@
   .pill.date{background:var(--accent);color:#fff}
   .pill.date b{font-family:"Space Grotesk",sans-serif;font-size:17px}
   .pill.place{background:var(--card);border:1.5px solid var(--ink)}
+  .pill.period{background:var(--card);border:1.5px solid var(--line);color:var(--muted)}
 
+  .tabs{display:flex;gap:6px;background:#ebe3d8;border-radius:16px;padding:5px;margin-top:22px}
+  .tabs button{flex:1;border:0;background:transparent;font:inherit;cursor:pointer;border-radius:12px;padding:10px 8px;color:var(--muted);text-align:center;line-height:1.25}
+  .tabs button b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;color:inherit}
+  .tabs button small{font-size:13px;font-weight:700}
+  .tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .tabs button.on b{color:var(--accent)}
+  .info{font-size:13px;color:var(--muted);margin-top:4px}
+  .info span{display:inline-block;margin-right:10px}
   .board{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02),0 10px 30px -18px rgba(60,30,10,.25)}
   .head,.row{display:grid;grid-template-columns:110px 1fr;align-items:center}
   .head{background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
@@ -63,16 +73,20 @@
 <div class="wrap">
   <header>
     <img class="brand" alt="MIXCIN Dance Academy" src="data:image/png;base64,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">
-    <div class="divider"></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="photo" class="on"><b>12/12</b><small>團體形象照</small></button>
+      <button data-tab="check"><b>12/20</b><small>成發驗收</small></button>
+    </nav>
     <h1 id="title">團體形象照時間順序表</h1>
     <div class="meta">
       <div class="pill date" id="datePill" hidden></div>
-      <div class="pill place">📍 雙星館小教室</div>
+      <div class="pill place" id="placePill" hidden></div>
+      <div class="pill period" id="periodPill" hidden></div>
     </div>
   </header>
 
   <div class="board">
-    <div class="head"><div>時間</div><div>拍攝團體</div></div>
+    <div class="head"><div>時間</div><div id="colHead">拍攝團體</div></div>
     <div id="list"><div class="loading">讀取最新時間表中…</div></div>
   </div>
 
@@ -84,7 +98,8 @@
 
 <script>
 // 連線失敗時的備用資料；正常情況下會讀 Google 試算表即時內容
-const SAMPLE = {"title": "12/12(週六)團體形象照時間順序表", "rows": [{"time": "1100-1130", "team": "", "cls": "忠孝館週六13:00-14:30"}, {"time": "1130-1200", "team": "", "cls": "忠孝館週六16:00-17:00"}, {"time": "1200-1230", "team": "", "cls": "西門館週六15:00-17:00"}, {"time": "1230-1300", "team": "SPARKLY", "cls": "西門館週六日18:00-19:30"}, {"time": "1300-1330", "team": "", "cls": "西門館週六10:00-11:30"}, {"time": "1330-1400", "team": "VANTA", "cls": "西門館週六20:30-22:00"}, {"time": "1400-1430", "team": "FCG", "cls": "西門館週六日10:30-12:30"}, {"time": "1430-1500", "team": "MINI BOOM", "cls": "忠孝館週日11:00-12:00"}, {"time": "1500-1530", "team": "", "cls": "西門館週六11:30-13:30"}, {"time": "1530-1600", "team": "", "cls": "忠孝館週日17:00-19:00"}, {"time": "1600-1630", "team": "", "cls": "忠孝館週日16:30-18:30"}, {"time": "1630-1700", "team": "", "cls": "忠孝館週五17:00-18:30"}, {"time": "1700-1730", "team": "Rope-Star", "cls": "忠孝館週日19:00-21:00"}, {"time": "1730-1800", "team": "", "cls": "競演團形象照拍攝\n&\n公演與成發各組單人補拍"}]};
+const SAMPLE = {"photo": {"title": "12/12(週六)團體形象照時間順序表", "location": "雙星館小教室", "rows": [{"time": "1100-1130", "team": "", "cls": "忠孝館週六13:00-14:30"}, {"time": "1130-1200", "team": "", "cls": "忠孝館週六16:00-17:00"}, {"time": "1200-1230", "team": "", "cls": "西門館週六15:00-17:00"}, {"time": "1230-1300", "team": "SPARKLY", "cls": "西門館週六日18:00-19:30"}, {"time": "1300-1330", "team": "", "cls": "西門館週六10:00-11:30"}, {"time": "1330-1400", "team": "VANTA", "cls": "西門館週六20:30-22:00"}, {"time": "1400-1430", "team": "FCG", "cls": "西門館週六日10:30-12:30"}, {"time": "1430-1500", "team": "MINI BOOM", "cls": "忠孝館週日11:00-12:00"}, {"time": "1500-1530", "team": "", "cls": "西門館週六11:30-13:30"}, {"time": "1530-1600", "team": "", "cls": "忠孝館週日17:00-19:00"}, {"time": "1600-1630", "team": "", "cls": "忠孝館週日16:30-18:30"}, {"time": "1630-1700", "team": "", "cls": "忠孝館週五17:00-18:30"}, {"time": "1700-1730", "team": "Rope-Star", "cls": "忠孝館週日19:00-21:00"}, {"time": "1730-1800", "team": "", "cls": "競演團形象照拍攝\n&\n公演與成發各組單人補拍"}]}, "check": {"title": "12/20 (週日) 期課成發驗收時間順序表", "location": "青年局B2", "period": "13:30-16:30", "rows": [{"order": "1", "time": "13:30-13:43", "cls": "忠孝館週日16:30-18:30", "team": "", "teacher": "小藍", "count": "5"}, {"order": "2", "time": "13:43-13:56", "cls": "忠孝館週日11:00-12:00", "team": "mini boom", "teacher": "伊晴", "count": "7"}, {"order": "3", "time": "13:56-14:09", "cls": "忠孝館週日17:00-19:00", "team": "", "teacher": "Cindy+伊晴", "count": "17"}, {"order": "4", "time": "14:09-14:22", "cls": "西門館週六日10:30-12:30", "team": "FCG", "teacher": "小霖", "count": "7"}, {"order": "5", "time": "14:22-14:35", "cls": "西門館週六日18:00-19:30", "team": "SPARKLY", "teacher": "澤宇", "count": "5"}, {"order": "6", "time": "14:35-14:48", "cls": "西門館週六10:00-11:30", "team": "", "teacher": "小藍", "count": "6"}, {"order": "7", "time": "14:48-15:01", "cls": "忠孝館週六13:00-14:30", "team": "", "teacher": "小寸", "count": "11"}, {"order": "8", "time": "15:01-15:14", "cls": "忠孝館週六16:00-17:00", "team": "", "teacher": "川玉", "count": "9"}, {"order": "9", "time": "15:14-15:27", "cls": "西門館週六15:00-17:00", "team": "", "teacher": "Cindy+家臻", "count": "9"}, {"order": "10", "time": "15:27-15:40", "cls": "西門館週六11:30-13:30", "team": "", "teacher": "Cindy+芷儀", "count": "6"}, {"order": "11", "time": "15:40-15:53", "cls": "忠孝館週五17:00-18:30", "team": "", "teacher": "Cindy", "count": "11"}, {"order": "12", "time": "15:53-16:06", "cls": "西門館週六20:30-22:00", "team": "VANTA", "teacher": "紫翎", "count": "6"}, {"order": "13", "time": "16:06-16:19", "cls": "忠孝館週日19:00-21:00", "team": "", "teacher": "奶茶", "count": "6"}]}};
+
 
 let DATA = null;
 const $ = id => document.getElementById(id);
@@ -108,34 +123,68 @@ function taipeiNow(){
   return {month:+p.month, day:+p.day, min:(+p.hour%24)*60 + +p.minute};
 }
 
-function render(){
-  if(!DATA) return;
-  const title = DATA.title || '';
-  const dm = title.match(/(\d{1,2})\/(\d{1,2})\s*[（(]?([^)）]*)[)）]?/);
-  if(dm){ $('datePill').hidden = false; $('datePill').innerHTML = `📸 <b>${dm[1]}/${dm[2]}</b> ${esc(dm[3])}`; }
-  const clean = title.replace(/^\s*\d{1,2}\/\d{1,2}\s*[（(][^)）]*[)）]\s*/,'').trim();
-  if(clean) $('title').textContent = clean;
+const TABS = {
+  photo: {col:'拍攝團體', fallbackTitle:'團體形象照時間順序表', tag:'拍攝中'},
+  check: {col:'驗收班級', fallbackTitle:'成發驗收時間順序表', tag:'驗收中'}
+};
+let tab = 'photo';
 
+function pickDefaultTab(){
+  const h = location.hash.replace('#','');
+  if(TABS[h]) return h;
+  const n = taipeiNow();               // 12/12 過後自動顯示 12/20
+  return (n.month===12 && n.day>12) ? 'check' : 'photo';
+}
+function setTab(t){
+  tab = t;
+  [...$('tabs').children].forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  try{ history.replaceState(null,'','#'+t); }catch(e){}
+  render();
+}
+$('tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setTab(b.dataset.tab); });
+
+function datasetFor(t){
+  if(!DATA) return null;
+  if(t==='photo') return DATA.photo || {title:DATA.title, rows:DATA.rows, location:'雙星館小教室'};
+  return DATA.check;
+}
+
+function render(){
+  const cfg = TABS[tab], d = datasetFor(tab);
+  $('colHead').textContent = cfg.col;
+  if(!d){ $('list').innerHTML = '<div class="loading">讀取最新時間表中…</div>'; return; }
+
+  const title = d.title || '';
+  const dm = title.match(/(\d{1,2})\/(\d{1,2})\s*[（(]?([^)）]*)[)）]?/);
+  $('datePill').hidden = !dm;
+  if(dm) $('datePill').innerHTML = `📅 <b>${dm[1]}/${dm[2]}</b> ${esc(dm[3].trim())}`;
+  const clean = title.replace(/^\s*\d{1,2}\/\d{1,2}\s*[（(][^)）]*[)）]\s*/,'').trim();
+  $('title').textContent = clean || cfg.fallbackTitle;
+  $('placePill').hidden = !d.location; $('placePill').textContent = '📍 ' + (d.location||'');
   const now = taipeiNow();
   const isToday = dm && +dm[1]===now.month && +dm[2]===now.day;
-  const rows = DATA.rows.filter(r => fmtTime(r.time) && ((r.cls && r.cls.trim()) || (r.team && r.team.trim())));
+  const rows = (d.rows||[]).filter(r => fmtTime(r.time) && ((r.cls && r.cls.trim()) || (r.team && r.team.trim())));
+  const period = d.period || (rows.length ? `${fmtTime(rows[0].time).s}-${fmtTime(rows[rows.length-1].time).e}` : '');
+  $('periodPill').hidden = !period;  $('periodPill').textContent = '🕐 ' + period;
 
   $('list').innerHTML = rows.map(r=>{
     const t = fmtTime(r.time), c = tidyClass(r.cls || ''), team = (r.team||'').trim();
     let state = '';
     if(isToday){ if(now.min>=t.sm && now.min<t.em) state='now'; else if(now.min>=t.em) state='past'; }
     const special = !team && !c.isClass;
-    const tag = state==='now' ? '<span class="now-tag">拍攝中</span>' : '';
+    const tagHtml = state==='now' ? `<span class="now-tag">${cfg.tag}</span>` : '';
+    const extra = [r.teacher?`老師 ${esc(r.teacher)}`:'', r.count?`${esc(r.count)} 人`:''].filter(Boolean);
+    const info = extra.length ? `<div class="info">${extra.map(x=>`<span>${x}</span>`).join('')}</div>` : '';
     const who = team
-      ? `<div class="team">${esc(team)}${tag}</div>${c.text?`<div class="cls">${esc(c.text)}</div>`:''}`
-      : `<div class="cls">${esc(c.text)}${tag}</div>`;
+      ? `<div class="team">${esc(team)}${tagHtml}</div>${c.text?`<div class="cls">${esc(c.text)}</div>`:''}`
+      : `<div class="cls">${esc(c.text)}${tagHtml}</div>`;
     return `<div class="row ${state} ${special?'special':''} ${team?'':'only-cls'}">
       <div class="time">${t.s}<span>至 ${t.e}</span></div>
-      <div class="who">${who}</div></div>`;
-  }).join('');
+      <div class="who">${who}${info}</div></div>`;
+  }).join('') || '<div class="loading">目前沒有排定的時段</div>';
 
-  const t = new Date(DATA.fetchedAt || Date.now());
-  $('updated').textContent = '即時同步・最後更新 ' + t.toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'});
+  const ts = new Date(DATA.fetchedAt || d.fetchedAt || Date.now());
+  $('updated').textContent = '即時同步・最後更新 ' + ts.toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'});
 }
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbxWG0hh2UgfjyFEQgql9gr-sFL3U96DbTHUMu5lkadIyUOHGK3pFU841jvDRE6RHwrm/exec?format=json';
@@ -150,9 +199,10 @@ async function load(){
   }
 }
 
+tab = pickDefaultTab(); setTab(tab);
 load();
 setInterval(load, 60000);     // 每 60 秒自動抓最新內容
-setInterval(render, 30000);   // 更新「拍攝中」標示
+setInterval(render, 30000);   // 更新「進行中」標示
 </script>
 </body>
 </html>
