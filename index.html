@@ -36,6 +36,13 @@
   .tabs button.on b{color:var(--accent)}
   .info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
   .teacher{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+  .venue{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+  .venue .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .venue .vt{flex:1;min-width:0}
+  .venue .vn{font-weight:900;font-size:16px}
+  .venue .va{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .venue a{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 13px;border-radius:999px;white-space:nowrap}
+  .venue a:active{opacity:.8}
   .rules{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:16px 18px 16px 16px;margin-bottom:16px}
   .rules h2{font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px;margin-bottom:10px}
   .rules ol{list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:8px}
@@ -91,6 +98,12 @@
     </div>
   </header>
 
+  <section class="venue" id="venue">
+    <div class="ic">📍</div>
+    <div class="vt"><div class="vn" id="venueName"></div><div class="va" id="venueAddr"></div></div>
+    <a id="venueMap" target="_blank" rel="noopener">地圖 ↗</a>
+  </section>
+
   <section class="rules" id="rules"><h2 id="rulesTitle"></h2><ol id="rulesList"></ol></section>
 
   <div class="board">
@@ -133,6 +146,7 @@ function taipeiNow(){
 
 const TABS = {
   photo: {col:'拍攝團體', fallbackTitle:'團體形象照時間順序表', tag:'拍攝中',
+    venue:{name:'MIXCIN 台北雙星館', addr:'臺北市中正區忠孝西路一段 21 號 2 樓（小教室）', map:'https://maps.app.goo.gl/ucbHBbfyZHHHjBCh8'},
     rulesTitle:'📸 形象照拍攝規則',
     rules:[
       '表定拍攝時間為<b>團體照（含個人）</b>拍攝時間',
@@ -140,6 +154,7 @@ const TABS = {
       '妝容髮型與服裝造型請<b>依照各組老師</b>為主'
     ]},
   check: {col:'驗收班級', fallbackTitle:'成發驗收時間順序表', tag:'驗收中',
+    venue:{name:'臺北市政府青年局 B2', addr:'臺北市中正區仁愛路一段 17 號', map:'https://maps.app.goo.gl/svCnoRx3mWqnHWc4A'},
     rulesTitle:'✅ 驗收規則',
     rules:[
       '驗收當日主要為確認每組目前舞碼情況',
@@ -172,6 +187,9 @@ function datasetFor(t){
 function render(){
   const cfg = TABS[tab], d = datasetFor(tab);
   $('colHead').textContent = cfg.col;
+  $('venueName').textContent = cfg.venue.name;
+  $('venueAddr').textContent = cfg.venue.addr;
+  $('venueMap').href = cfg.venue.map;
   $('rulesTitle').textContent = cfg.rulesTitle;
   $('rulesList').innerHTML = cfg.rules.map(x=>`<li><span>${x}</span></li>`).join('');
   if(!d){ $('list').innerHTML = '<div class="loading">讀取最新時間表中…</div>'; return; }
